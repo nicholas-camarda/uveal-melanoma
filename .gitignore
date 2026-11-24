@@ -61,3 +61,8 @@ docs/PR_VS_ORIGINAL_RESULTS_AUDIT.md
 
 # Claude Code session worktrees
 .claude/worktrees/
+
+# Workspace files at the repo root (also in the global ignore)
+/runtime/
+/archive/
+/manifest.yaml
