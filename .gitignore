@@ -58,3 +58,6 @@ tests/.DS_Store
 analysis_registry.yaml
 docs/peer_review_revision_response.md
 docs/PR_VS_ORIGINAL_RESULTS_AUDIT.md
+
+# Claude Code session worktrees
+.claude/worktrees/
