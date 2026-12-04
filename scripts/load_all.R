@@ -228,6 +228,7 @@ source(here("scripts", "visualization", "forest_plot_formatting.R"))
 # Workflow scripts
 source(here("scripts", "workflow", "analysis_orchestration.R"))
 source(here("scripts", "workflow", "publish_outputs.R"))
+source(here("scripts", "workflow", "share_package.R"))
 
 # Objective scripts
 source(here("scripts", "workflow", "objective_0_data_processing.R"))

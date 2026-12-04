@@ -101,6 +101,16 @@ export_root_config <- resolve_export_root_config()
 EXPORT_PARENT_DIR <- export_root_config$export_parent_dir
 EXPORT_ROOT <- normalizePath(export_root_config$export_root, winslash = "/", mustWork = FALSE)
 EXPORT_ANALYSIS_DIR <- file.path(EXPORT_ROOT, "outputs")
+# Copies of what was sent to collaborators: shared/<paper folder>/<stage>/<package>/
+EXPORT_SHARED_DIR <- file.path(EXPORT_ROOT, "shared")
+# Paper keys accepted by build_share_package() and their folder names under shared/,
+# matching the documents/ folder names in the Project Vault. The Objectives 1-2
+# paper is frozen on branch `revision2` (its snapshot 2026-08-06 predates commit
+# logging), so its packages come from that branch's run and are filed by hand
+# under shared/objectives 1-2/ with the same README layout.
+SHARE_PAPER_FOLDERS <- c(
+    objective_4 = "objective 4"
+)
 
 # Export-backed raw input paths (authoritative source files)
 RAW_DATA_DIR <- resolve_config_path(

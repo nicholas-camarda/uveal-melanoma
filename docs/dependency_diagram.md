@@ -154,6 +154,7 @@ flowchart LR
 - `rmst_visualization.R`
 - `rng_utilities.R`
 - `scripts`
+- `share_package.R`
 - `study_doc_generators.R`
 - `subgroup`
 - `subgroup_data_prep.R`

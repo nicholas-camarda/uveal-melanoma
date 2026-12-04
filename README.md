@@ -145,7 +145,7 @@ RUNTIME_ROOT                         # Override with OCULAR_RUNTIME_ROOT
 ├── logs/                            # LOGS_DIR
 ├── tools_output/                    # TOOLS_OUTPUT_DIR
 ├── test_output/                     # TEST_OUTPUT_DIR
-└── share_packets/                   # SHARE_PACKETS_DIR
+└── share_packets/                   # SHARE_PACKETS_DIR (local staging; sent packages go to EXPORT_ROOT/shared)
 ```
 
 The raw-input and published-output locations share a separately configured export root:
@@ -154,8 +154,10 @@ The raw-input and published-output locations share a separately configured expor
 EXPORT_ROOT                           # Derived from OCULAR_EXPORT_PARENT_DIR
 ├── Original Files/                  # RAW_DATA_DIR
 │   └── Data Dictionary.xlsx         # DATA_DICTIONARY_PATH
-└── outputs/                         # EXPORT_ANALYSIS_DIR
-    └── <snapshot-id>/
+├── outputs/                         # EXPORT_ANALYSIS_DIR
+│   └── <snapshot-id>/
+└── shared/                          # EXPORT_SHARED_DIR
+    └── <paper>/<stage>/<date>-<name>/
 ```
 
 On a new machine, set `OCULAR_RUNTIME_ROOT` and `OCULAR_EXPORT_PARENT_DIR` to absolute paths. Use `RAW_DATA_DIR` only when the input spreadsheet lives somewhere else. The narrower `PROCESSED_DATA_DIR`, `OUTPUT_DIR`, `LOGS_DIR`, `TOOLS_OUTPUT_DIR`, `TEST_OUTPUT_DIR`, `MERGED_TABLES_DIR`, `SHARE_PACKETS_DIR`, and `DATA_DICTIONARY_PATH` overrides are available for an intentional nonstandard layout. `scripts/config/project_paths.R` contains the maintained default root values for the maintainer environment.
@@ -252,6 +254,28 @@ comparison may write to `runtime/runs/<task>/` while it is being reviewed, but
 that directory is transient: after the approved snapshot is published and
 verified, remove the staging run. The dated Project Vault snapshot is the
 durable versioned record.
+
+### Collaborator packages
+
+A package sent to a collaborator is built from files in one published snapshot
+and lands in `shared/<paper>/<stage>/<YYYY-MM-DD>-<name>/` under the export
+root, with a README (recipient, snapshot, source commit), `SHA256SUMS.txt`, and a
+zip of the same files. It refuses superseded snapshots, files the snapshot did not
+publish, snapshots run from a dirty working tree, and an existing package folder.
+
+```sh
+# files.txt: one snapshot-relative path per line
+Rscript scripts/workflow/share_package.R --paper objective_4 --stage 00_initial-submission \
+    --name tim-first-draft --snapshot-id YYYY-MM-DD --recipient Tim \
+    --purpose "Tables and figures for the first draft." --files-from files.txt
+# add --execute after reviewing the dry-run report
+```
+
+Paper keys and their folder names are set in `SHARE_PAPER_FOLDERS`
+(`scripts/config/project_paths.R`). Only snapshots whose run log records the
+source commit can be packaged. The Objectives 1-2 paper is frozen on branch
+`revision2`, so its packages are filed by hand under `shared/objectives 1-2/`
+with the same README layout.
 
 ## Configuration
 
