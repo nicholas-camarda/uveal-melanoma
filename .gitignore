@@ -6,6 +6,8 @@ data/
 outputs/
 Original Files/
 Analysis/
+# On a Mac the rule above also matches this source folder, which hid new scripts.
+!scripts/analysis/
 Analytic Dataset/
 docs/poster_mockups/
 
