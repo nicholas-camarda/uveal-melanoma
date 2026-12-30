@@ -8,7 +8,7 @@ For implementation detail, output contracts, and workflow behavior, use [TECHNIC
 
 The project compares clinical outcomes after primary radiation treatment for uveal melanoma, evaluates toxicity, studies outcomes after repeat radiation for local recurrence, and assesses the predictive accuracy of externally supplied Gene Expression Profile (GEP) predictions.
 
-The source planning document frames the primary treatment comparison as plaque brachytherapy versus Gamma Knife stereotactic radiosurgery (GKSRS). The current repository documentation and active pipeline describe the primary comparison as proton beam therapy (PBT) versus GKSRS. This page uses the current repository framing while preserving the same four statistical priorities.
+The primary treatment comparison is plaque brachytherapy (PBT) versus Gamma Knife stereotactic radiosurgery (GKSRS). `PBT` always means plaque brachytherapy in this repository, never proton beam therapy.
 
 ## Objective 1: Efficacy of Primary Treatment
 
